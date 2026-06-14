@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aurum & Co. — Fine Coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #C9A84C;
+      --gold-light: #E8D59A;
+      --gold-pale:  #F7F0DC;
+      --white:      #FDFAF4;
+      --off-white:  #F4EFE4;
+      --charcoal:   #2B2218;
+      --mid:        #7A6A52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(253, 250, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: .05em;
+    }
+    .nav-logo span { font-style: italic; color: var(--charcoal); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      font-family: 'Jost', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: color .25s;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(253,250,244,.55) 0%, rgba(253,250,244,.85) 100%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800&q=85') center/cover no-repeat;
+    }
+    .hero-eyebrow {
+      position: relative;
+      font-family: 'Jost', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      line-height: 1.05;
+      color: var(--charcoal);
+      max-width: 800px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      position: relative;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: var(--mid);
+      margin-top: 1.4rem;
+      max-width: 480px;
+    }
+    .gold-divider {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 2rem auto;
+    }
+    .btn {
+      position: relative;
+      display: inline-block;
+      padding: .85rem 2.8rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Jost', sans-serif;
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .25s, color .25s;
+    }
+    .btn:hover { background: var(--gold); color: var(--white); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--charcoal);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── ABOUT ── */
+    .about { background: var(--off-white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .about-img {
+      width: 100%; height: 520px;
+      object-fit: cover;
+      border: 6px solid var(--gold-pale);
+      outline: 1px solid var(--gold-light);
+    }
+    .about-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+    .about-body p + p { margin-top: 1.2rem; }
+    .about-body strong { color: var(--charcoal); font-weight: 600; }
+
+    /* ── MENU HIGHLIGHT ── */
+    .menu-section { background: var(--white); }
+    .menu-header { text-align: center; margin-bottom: 3.5rem; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .menu-card {
+      display: flex; flex-direction: column;
+      border: 1px solid rgba(201,168,76,.25);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(201,168,76,.15);
+    }
+    .menu-card img {
+      width: 100%; height: 220px; object-fit: cover;
+    }
+    .menu-card-body { padding: 1.6rem 1.4rem; flex: 1; background: var(--white); }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+    }
+    .menu-card-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--mid);
+      margin-top: .4rem;
+    }
+    .menu-card-price {
+      font-family: 'Jost', sans-serif;
+      font-size: .9rem;
+      color: var(--gold);
+      margin-top: .8rem;
+      letter-spacing: .05em;
+    }
+
+    /* ── HOURS ── */
+    .hours-section { background: var(--charcoal); }
+    .hours-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .hours-section .section-title { color: var(--gold-pale); }
+    .hours-section .section-label { color: var(--gold-light); }
+    .hours-section p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: rgba(247,240,220,.7);
+      margin-top: 1rem;
+    }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .hours-table tr { border-bottom: 1px solid rgba(201,168,76,.15); }
+    .hours-table td { padding: .9rem .2rem; }
+    .hours-table .day {
+      font-family: 'Jost', sans-serif;
+      font-size: .78rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      width: 40%;
+    }
+    .hours-table .time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--gold-pale);
+    }
+    .hours-table .closed { color: rgba(247,240,220,.35); font-style: italic; }
+    .seasonal-box {
+      margin-top: 2.5rem;
+      border: 1px solid rgba(201,168,76,.3);
+      padding: 1.6rem;
+    }
+    .seasonal-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+    .seasonal-item {
+      display: flex; justify-content: space-between;
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(201,168,76,.1);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold-pale);
+    }
+    .seasonal-item:last-child { border-bottom: none; }
+    .status-open { color: #7EC896; }
+    .status-closed { color: #C87E7E; }
+
+    /* ── GALLERY ── */
+    .gallery-section { background: var(--off-white); }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 1rem;
+    }
+    .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-grid .tall { grid-row: span 2; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--white); }
+    .reviews-header { text-align: center; margin-bottom: 3.5rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .review-card {
+      border: 1px solid rgba(201,168,76,.2);
+      padding: 2rem 1.8rem;
+      position: relative;
+      background: var(--white);
+      transition: box-shadow .3s;
+    }
+    .review-card:hover { box-shadow: 0 8px 32px rgba(201,168,76,.1); }
+    .review-quote {
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .review-stars { color: var(--gold); font-size: .9rem; letter-spacing: .1em; margin-bottom: .8rem; }
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+    .review-author {
+      margin-top: 1.2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+    }
+    .review-author span { color: var(--gold); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background:
+        linear-gradient(rgba(43,34,24,.8), rgba(43,34,24,.8)),
+        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1800&q=80') center/cover no-repeat;
+      text-align: center;
+      color: var(--white);
+    }
+    .cta-section .section-title { color: var(--gold-pale); }
+    .cta-section p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(247,240,220,.7);
+      margin: 1.5rem auto;
+      max-width: 480px;
+    }
+    .cta-section .gold-divider { margin: 1.5rem auto; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(247,240,220,.5);
+      text-align: center;
+      padding: 2.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .1em;
+    }
+    footer strong { color: var(--gold); }
+
+    /* ── GOLD ORNAMENT ── */
+    .ornament {
+      display: block;
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: .5em;
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      .about-grid, .hours-inner, .reviews-grid, .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid .tall { grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Aurum <span>&amp; Co.</span></div>
+    <ul>
+      <li><a href="#about">Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <p class="hero-eyebrow">Est. 2019 · London, Marylebone</p>
+    <h1>Where Coffee<br/>Becomes <em>Ceremony</em></h1>
+    <p class="hero-sub">Single-origin beans, unhurried craft, and interiors that feel like a Parisian afternoon.</p>
+    <div class="gold-divider"></div>
+    <a href="#menu" class="btn">Explore the Menu</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <img
+        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=85"
+        alt="Barista crafting espresso"
+        class="about-img"
+      />
+      <div>
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">A Pursuit of the <em>Perfect</em> Cup</h2>
+        <span class="ornament">✦ ✦ ✦</span>
+        <div class="about-body">
+          <p>Aurum &amp; Co. was born from a simple conviction: <strong>coffee deserves the same reverence as wine.</strong> Our founders travelled from the highlands of Ethiopia to the estates of Sumatra, searching for beans that carry genuine terroir in every sip.</p>
+          <p>Our Marylebone café opened in 2019, tucked behind a gilded door on Chiltern Street. Every detail — from the hand-thrown ceramic cups to the soft morning light filtering through linen curtains — was chosen to slow you down and remind you that <strong>pleasure is never an accident.</strong></p>
+          <p>We work with fewer than seven farms worldwide, and we rotate our seasonal offerings every quarter so there is always something new to discover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <span class="section-label">Signature Offerings</span>
+        <h2 class="section-title">A Few <em>Favourites</em></h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Espresso"/>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Golden Espresso</div>
+            <div class="menu-card-desc">Ethiopia Yirgacheffe · double ristretto, a whisper of vanilla</div>
+            <div class="menu-card-price">£4.50</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Flat White"/>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Silk Flat White</div>
+            <div class="menu-card-desc">Sumatra micro-lot · steamed oat milk, caramel undertones</div>
+            <div class="menu-card-price">£5.20</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Cold Brew"/>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Aurum Cold Brew</div>
+            <div class="menu-card-desc">24-hour steep · served over clear ice with a gold salt rim</div>
+            <div class="menu-card-price">£6.00</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80" alt="Matcha Latte"/>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Ceremony Matcha</div>
+            <div class="menu-card-desc">Ceremonial-grade Uji · oat or whole milk, honey on request</div>
+            <div class="menu-card-price">£5.50</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80" alt="Pastry"/>
+          <div class="menu-card-body">
+            <div class="menu-card-name">Almond Croissant</div>
+            <div class="menu-card-desc">Twice-baked · orange blossom frangipane, toasted flaked almonds</div>
+            <div class="menu-card-price">£4.80</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80" alt="Pour Over"/>
+          <div class="menu-card-body">
+            <div class="menu-card-name">V60 Pour Over</div>
+            <div class="menu-card-desc">Rotating single-origin · brewed to order, served with tasting notes</div>
+            <div class="menu-card-price">£6.50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section class="hours-section" id="hours">
+    <div class="container hours-inner">
+      <div>
+        <span class="section-label">Find Us</span>
+        <h2 class="section-title">Hours &amp; <em>Availability</em></h2>
+        <p>We open our doors every morning to welcome you into a slower, more considered pace. Come for the first espresso of the day or linger over an afternoon pour-over.</p>
+        <div class="seasonal-box">
+          <h3>Seasonal Closures &amp; Special Dates 2025 – 2026</h3>
+          <div class="seasonal-item">
+            <span>Christmas Day — 25 Dec 2025</span>
+            <span class="status-closed">Closed</span>
+          </div>
+          <div class="seasonal-item">
+            <span>Boxing Day — 26 Dec 2025</span>
+            <span class="status-closed">Closed</span>
+          </div>
+          <div class="seasonal-item">
+            <span>New Year's Day — 1 Jan 2026</span>
+            <span class="status-closed">Closed</span>
+          </div>
+          <div class="seasonal-item">
+            <span>Valentine's Day — 14 Feb 2026</span>
+            <span class="status-open">Special Hours 8am – 8pm</span>
+          </div>
+          <div class="seasonal-item">
+            <span>Good Friday — 3 Apr 2026</span>
+            <span class="status-open">Open as Normal</span>
+          </div>
+          <div class="seasonal-item">
+            <span>Easter Sunday — 5 Apr 2026</span>
+            <span class="status-closed">Closed</span>
+          </div>
+          <div class="seasonal-item">
+            <span>Summer Bank Holiday — 31 Aug 2026</span>
+            <span class="status-open">Open 9am – 4pm</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <table class="hours-table">
+          <tbody>
+            <tr>
+              <td class="day">Monday</td>
+              <td class="time">7:30 am – 6:00 pm</td>
+            </tr>
+            <tr>
+              <td class="day">Tuesday</td>
+              <td class="time">7:30 am – 6:00 pm</td>
+            </tr>
+            <tr>
+              <td class="day">Wednesday</td>
+              <td class="time">7:30 am – 6:00 pm</td>
+            </tr>
+            <tr>
+              <td class="day">Thursday</td>
+              <td class="time">7:30 am – 7:00 pm</td>
+            </tr>
+            <tr>
+              <td class="day">Friday</td>
+              <td class="time">7:30 am – 8:00 pm</td>
+            </tr>
+            <tr>
+              <td class="day">Saturday</td>
+              <td class="time">8:00 am – 8:00 pm</td>
+            </tr>
+            <tr>
+              <td class="day">Sunday</td>
+              <td class="time closed">10:00 am – 5:00 pm</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1.4rem; font-size:.95rem;">
+          Kitchen closes 30 minutes before café closing. Last orders for V60 pour-overs 45 minutes before closing.
+        </p>
+        <p style="margin-top:.8rem; font-size:.95rem;">
+          📍 &nbsp;14 Chiltern Street, Marylebone, London W1U 7PT<br/>
+          ☎ &nbsp;+44 20 7946 0823
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <span class="section-label">The Atmosphere</span>
+        <h2 class="section-title">A Space to <em>Linger</em></h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="gallery-grid">
+        <img class="tall" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80" alt="Café interior"/>
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="Latte art"/>
+        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=80" alt="Coffee beans"/>
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Barista"/>
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80" alt="Café window"/>
+        <img src="https://images.unsplash.com/photo-1516743619420-154b70a65fea?w=600&q=80" alt="Espresso bar"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <span class="section-label">Guest Voices</span>
+        <h2 class="section-title">What Our <em>Guests</em> Say</h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">The most transcendent flat white I have ever tasted. The oat milk is steamed to an almost sculptural silk, and the crema holds its own until the very last sip. I rearranged my commute just to pass by here each morning.</p>
+          <div class="review-author">— Margot L. <span>· Verified Guest</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Aurum &amp; Co. has ruined every other café for me. The V60 pour-over comes with a tiny tasting card describing the farm and processing method. It is coffee with a story, and I am here for every chapter.</p>
+          <div class="review-author">— James R. <span>· Verified Guest</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">The almond croissant deserves its own Michelin star. Light, buttery, with a frangipane so fragrant you could wear it as perfume. I come here to write and somehow always end up staying three hours longer than planned.</p>
+          <div class="review-author">— Sophia A. <span>· Verified Guest</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">A hidden gem on Chiltern Street. The interiors feel like a scene from a novel you wish you were living in — warm light, the smell of freshly ground coffee, staff who genuinely know their craft. Come for the espresso, stay for the atmosphere.</p>
+          <div class="review-author">— Oliver T. <span>· Verified Guest</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">I visited on a Saturday afternoon and it was busy — rightfully so. The cold brew with the gold salt rim sounds gimmicky but it genuinely works; it lifts the bitterness and leaves something almost floral behind. Will absolutely return.</p>
+          <div class="review-author">— Priya M. <span>· Verified Guest</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">London is not short on coffee shops, but Aurum &amp; Co. feels like it exists in a slightly more gracious dimension. Even the cups feel special. My husband proposed to me at the corner table and I honestly think the espresso helped.</p>
+          <div class="review-author">— Claire &amp; Ben S. <span>· Verified Guests</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / VISIT -->
+  <section class="cta-section" id="visit">
+    <div class="container" style="text-align:center;">
+      <span class="section-label" style="color:var(--gold-light);">Come As You Are</span>
+      <h2 class="section-title">Reserve Your <em>Corner</em></h2>
+      <div class="gold-divider"></div>
+      <p>We welcome walk-ins always, and reservations for groups of four or more. Let us prepare something extraordinary for you.</p>
+      <a href="mailto:reservations@aurumandco.co.uk" class="btn" style="border-color:var(--gold-light); color:var(--gold-light); margin-top:1rem;">
+        Make a Reservation
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--gold); margin-bottom:.5rem;">
+      Aurum &amp; Co.
+    </div>
+    <strong>14 Chiltern Street, Marylebone, London W1U 7PT</strong><br/>
+    © 2026 Aurum &amp; Co. Fine Coffee. All rights reserved.
+  </footer>
+
+</body>
+</html>
